@@ -1,6 +1,8 @@
 import { StatusBar } from 'expo-status-bar';
 import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
+import { colors } from '../theme/colors';
+
 const NEARBY_WALKERS = [
   { id: '1', name: 'Maya Cohen', distance: '0.4 km', rating: '4.9' },
   { id: '2', name: 'Noam Levi', distance: '0.7 km', rating: '4.8' },
@@ -48,16 +50,16 @@ export default function SearchMapScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.white,
   },
   map: {
     height: '55%',
-    backgroundColor: '#DCEAD9',
+    backgroundColor: colors.primaryTint,
     justifyContent: 'center',
     alignItems: 'center',
   },
   mapLabel: {
-    color: '#5c7a58',
+    color: colors.textSecondary,
     fontWeight: '600',
   },
   pin: {
@@ -65,12 +67,12 @@ const styles = StyleSheet.create({
     width: 16,
     height: 16,
     borderRadius: 8,
-    backgroundColor: '#2E7D32',
+    backgroundColor: colors.primary,
     borderWidth: 2,
-    borderColor: '#fff',
+    borderColor: colors.white,
   },
   pinYou: {
-    backgroundColor: '#1565C0',
+    backgroundColor: colors.accent,
   },
   searchBar: {
     position: 'absolute',
@@ -78,7 +80,7 @@ const styles = StyleSheet.create({
     left: 16,
     right: 16,
     flexDirection: 'row',
-    backgroundColor: '#fff',
+    backgroundColor: colors.white,
     borderRadius: 12,
     padding: 6,
     shadowColor: '#000',
@@ -93,13 +95,13 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   filterButton: {
-    backgroundColor: '#2E7D32',
+    backgroundColor: colors.primary,
     borderRadius: 8,
     paddingHorizontal: 14,
     justifyContent: 'center',
   },
   filterButtonText: {
-    color: '#fff',
+    color: colors.white,
     fontWeight: '600',
     fontSize: 13,
   },
@@ -117,13 +119,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
+    borderBottomColor: colors.divider,
   },
   avatar: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#DCEAD9',
+    backgroundColor: colors.primaryTint,
     marginRight: 12,
   },
   walkerInfo: {
@@ -135,7 +137,7 @@ const styles = StyleSheet.create({
   },
   walkerMeta: {
     fontSize: 13,
-    color: '#6b6b6b',
+    color: colors.textSecondary,
     marginTop: 2,
   },
 });

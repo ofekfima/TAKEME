@@ -1,6 +1,8 @@
 import { StatusBar } from 'expo-status-bar';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { colors } from '../theme/colors';
+
 const SERVICES = ['Daily walks', 'Puppy visits', 'Weekend care', 'Drop-in feeding'];
 
 const REVIEWS = [
@@ -77,7 +79,7 @@ export default function DogWalkerProfileScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.white,
   },
   content: {
     padding: 24,
@@ -92,7 +94,7 @@ const styles = StyleSheet.create({
     width: 96,
     height: 96,
     borderRadius: 48,
-    backgroundColor: '#DCEAD9',
+    backgroundColor: colors.primaryTint,
     marginBottom: 12,
   },
   name: {
@@ -101,7 +103,7 @@ const styles = StyleSheet.create({
   },
   tagline: {
     fontSize: 14,
-    color: '#6b6b6b',
+    color: colors.textSecondary,
     marginTop: 4,
   },
   ratingRow: {
@@ -112,17 +114,17 @@ const styles = StyleSheet.create({
   rating: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#2E7D32',
+    color: colors.primary,
   },
   ratingCount: {
     fontSize: 13,
-    color: '#6b6b6b',
+    color: colors.textSecondary,
     marginLeft: 6,
   },
   statsRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    backgroundColor: '#F7F9F7',
+    backgroundColor: colors.surfaceAlt,
     borderRadius: 14,
     padding: 16,
     marginBottom: 24,
@@ -137,7 +139,7 @@ const styles = StyleSheet.create({
   },
   statLabel: {
     fontSize: 12,
-    color: '#6b6b6b',
+    color: colors.textSecondary,
     marginTop: 2,
   },
   section: {
@@ -151,7 +153,7 @@ const styles = StyleSheet.create({
   bio: {
     fontSize: 14,
     lineHeight: 20,
-    color: '#3a3a3a',
+    color: colors.textPrimary,
   },
   servicesWrap: {
     flexDirection: 'row',
@@ -159,7 +161,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   serviceChip: {
-    backgroundColor: '#F1F3F1',
+    backgroundColor: colors.surface,
     borderRadius: 20,
     paddingHorizontal: 14,
     paddingVertical: 8,
@@ -167,10 +169,10 @@ const styles = StyleSheet.create({
   serviceChipText: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#3a3a3a',
+    color: colors.textPrimary,
   },
   reviewCard: {
-    backgroundColor: '#F7F9F7',
+    backgroundColor: colors.surfaceAlt,
     borderRadius: 12,
     padding: 14,
     marginBottom: 10,
@@ -182,17 +184,17 @@ const styles = StyleSheet.create({
   },
   reviewText: {
     fontSize: 13,
-    color: '#3a3a3a',
+    color: colors.textPrimary,
   },
   bookButton: {
-    backgroundColor: '#2E7D32',
+    backgroundColor: colors.primary,
     borderRadius: 10,
     paddingVertical: 14,
     alignItems: 'center',
     marginTop: 8,
   },
   bookButtonText: {
-    color: '#fff',
+    color: colors.white,
     fontWeight: '700',
     fontSize: 16,
   },

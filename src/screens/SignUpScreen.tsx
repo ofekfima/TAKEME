@@ -10,6 +10,8 @@ import {
   View,
 } from 'react-native';
 
+import { colors } from '../theme/colors';
+
 export default function SignUpScreen() {
   return (
     <KeyboardAvoidingView
@@ -61,7 +63,7 @@ export default function SignUpScreen() {
 const styles = StyleSheet.create({
   flex: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.white,
   },
   container: {
     flexGrow: 1,
@@ -71,19 +73,19 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: '700',
-    color: '#2E7D32',
+    color: colors.primary,
     textAlign: 'center',
   },
   subtitle: {
     fontSize: 15,
-    color: '#6b6b6b',
+    color: colors.textSecondary,
     textAlign: 'center',
     marginTop: 8,
     marginBottom: 32,
   },
   roleSwitch: {
     flexDirection: 'row',
-    backgroundColor: '#F1F3F1',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 4,
     marginBottom: 32,
@@ -95,14 +97,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   roleButtonActive: {
-    backgroundColor: '#2E7D32',
+    backgroundColor: colors.primary,
   },
   roleButtonText: {
     fontWeight: '600',
-    color: '#6b6b6b',
+    color: colors.textSecondary,
   },
   roleButtonTextActive: {
-    color: '#fff',
+    color: colors.white,
   },
   form: {
     gap: 4,
@@ -110,33 +112,33 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#3a3a3a',
+    color: colors.textPrimary,
     marginTop: 16,
     marginBottom: 6,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: colors.border,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 15,
   },
   submitButton: {
-    backgroundColor: '#2E7D32',
+    backgroundColor: colors.primary,
     borderRadius: 10,
     paddingVertical: 14,
     alignItems: 'center',
     marginTop: 28,
   },
   submitButtonText: {
-    color: '#fff',
+    color: colors.white,
     fontWeight: '700',
     fontSize: 16,
   },
   loginLink: {
     textAlign: 'center',
-    color: '#2E7D32',
+    color: colors.primary,
     marginTop: 18,
     fontWeight: '500',
   },
