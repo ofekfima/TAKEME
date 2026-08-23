@@ -1,4 +1,5 @@
-import { StatusBar } from 'expo-status-bar';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -9,32 +10,58 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
 
+import Logo from '../components/Logo';
 import { colors } from '../theme/colors';
 
+type Role = 'owner' | 'walker';
+
 export default function SignUpScreen() {
+  const [role, setRole] = useState<Role>('owner');
+
   return (
     <KeyboardAvoidingView
       style={styles.flex}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView contentContainerStyle={styles.container}>
-        <Text style={styles.title}>TakeMe</Text>
-        <Text style={styles.subtitle}>Connect dog owners with trusted dog walkers</Text>
+        <Logo />
+
+        <Text style={styles.title}>welcome! let&apos;s get you walking</Text>
 
         <View style={styles.roleSwitch}>
-          <TouchableOpacity style={[styles.roleButton, styles.roleButtonActive]}>
-            <Text style={[styles.roleButtonText, styles.roleButtonTextActive]}>Dog Owner</Text>
+          <TouchableOpacity
+            style={[styles.roleButton, role === 'owner' && styles.roleButtonActive]}
+            onPress={() => setRole('owner')}
+          >
+            <MaterialCommunityIcons
+              name="paw"
+              size={16}
+              color={role === 'owner' ? colors.white : colors.textSecondary}
+            />
+            <Text style={[styles.roleButtonText, role === 'owner' && styles.roleButtonTextActive]}>
+              i have a dog
+            </Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.roleButton}>
-            <Text style={styles.roleButtonText}>Dog Walker</Text>
+          <TouchableOpacity
+            style={[styles.roleButton, role === 'walker' && styles.roleButtonActive]}
+            onPress={() => setRole('walker')}
+          >
+            <MaterialCommunityIcons
+              name="walk"
+              size={16}
+              color={role === 'walker' ? colors.white : colors.textSecondary}
+            />
+            <Text
+              style={[styles.roleButtonText, role === 'walker' && styles.roleButtonTextActive]}
+            >
+              i&apos;m a walker
+            </Text>
           </TouchableOpacity>
         </View>
 
         <View style={styles.form}>
-          <Text style={styles.label}>Full name</Text>
-          <TextInput style={styles.input} placeholder="Jane Doe" />
-
           <Text style={styles.label}>Email</Text>
           <TextInput
             style={styles.input}
@@ -47,11 +74,13 @@ export default function SignUpScreen() {
           <TextInput style={styles.input} placeholder="••••••••" secureTextEntry />
 
           <TouchableOpacity style={styles.submitButton}>
-            <Text style={styles.submitButtonText}>Create account</Text>
+            <Text style={styles.submitButtonText}>create account</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity>
-            <Text style={styles.loginLink}>Already have an account? Log in</Text>
+          <TouchableOpacity style={styles.loginRow}>
+            <Text style={styles.loginText}>already have an account? </Text>
+            <Text style={styles.loginLink}>log in</Text>
+            <Ionicons name="chevron-forward" size={14} color={colors.primary} />
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -68,33 +97,31 @@ const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
     padding: 24,
-    paddingTop: 72,
+    paddingTop: 64,
   },
   title: {
-    fontSize: 32,
+    fontSize: 24,
     fontWeight: '700',
-    color: colors.primary,
+    color: colors.textPrimary,
     textAlign: 'center',
-  },
-  subtitle: {
-    fontSize: 15,
-    color: colors.textSecondary,
-    textAlign: 'center',
-    marginTop: 8,
-    marginBottom: 32,
+    marginTop: 28,
+    marginBottom: 28,
   },
   roleSwitch: {
     flexDirection: 'row',
     backgroundColor: colors.surface,
-    borderRadius: 12,
+    borderRadius: 14,
     padding: 4,
-    marginBottom: 32,
+    marginBottom: 28,
   },
   roleButton: {
     flex: 1,
-    paddingVertical: 10,
-    borderRadius: 10,
+    flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 12,
+    borderRadius: 11,
   },
   roleButtonActive: {
     backgroundColor: colors.primary,
@@ -102,6 +129,7 @@ const styles = StyleSheet.create({
   roleButtonText: {
     fontWeight: '600',
     color: colors.textSecondary,
+    fontSize: 13,
   },
   roleButtonTextActive: {
     color: colors.white,
@@ -136,10 +164,19 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     fontSize: 16,
   },
-  loginLink: {
-    textAlign: 'center',
-    color: colors.primary,
+  loginRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
     marginTop: 18,
-    fontWeight: '500',
+  },
+  loginText: {
+    color: colors.textSecondary,
+    fontSize: 13,
+  },
+  loginLink: {
+    color: colors.primary,
+    fontWeight: '700',
+    fontSize: 13,
   },
 });

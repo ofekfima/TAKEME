@@ -1,76 +1,110 @@
+import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { colors } from '../theme/colors';
 
-const SERVICES = ['Daily walks', 'Puppy visits', 'Weekend care', 'Drop-in feeding'];
+const AVATAR_SIZE = 110;
 
 const REVIEWS = [
-  { id: '1', author: 'Dana R.', text: 'Super reliable and my dog loves her!' },
-  { id: '2', author: 'Omer S.', text: 'Always on time, great communication.' },
+  {
+    id: '1',
+    author: 'Dana R.',
+    rating: 5,
+    text: 'Super reliable and my dog loves her!',
+    avatar: 'https://i.pravatar.cc/100?img=5',
+  },
+  {
+    id: '2',
+    author: 'Omer S.',
+    rating: 5,
+    text: 'Always on time, great communication.',
+    avatar: 'https://i.pravatar.cc/100?img=15',
+  },
 ];
+
+function Stars({ rating }: { rating: number }) {
+  return (
+    <View style={styles.starsRow}>
+      {Array.from({ length: 5 }).map((_, index) => (
+        <Ionicons
+          key={index}
+          name={index < rating ? 'star' : 'star-outline'}
+          size={13}
+          color={colors.star}
+        />
+      ))}
+    </View>
+  );
+}
 
 export default function DogWalkerProfileScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <View style={styles.header}>
-        <View style={styles.avatar} />
-        <Text style={styles.name}>Maya Cohen</Text>
-        <Text style={styles.tagline}>Dog walker · Tel Aviv</Text>
-        <View style={styles.ratingRow}>
-          <Text style={styles.rating}>★ 4.9</Text>
-          <Text style={styles.ratingCount}>(128 reviews)</Text>
-        </View>
+      <View style={styles.headerWrap}>
+        <LinearGradient
+          colors={[colors.gradientStart, colors.gradientEnd]}
+          style={styles.gradient}
+        >
+          <View style={styles.verifiedBadge}>
+            <Ionicons name="shield-checkmark" size={13} color={colors.primary} />
+            <Text style={styles.verifiedText}>verified</Text>
+          </View>
+        </LinearGradient>
+        <Image
+          source={{ uri: 'https://i.pravatar.cc/220?img=32' }}
+          style={styles.avatar}
+        />
       </View>
 
-      <View style={styles.statsRow}>
-        <View style={styles.statBox}>
-          <Text style={styles.statValue}>3 yrs</Text>
-          <Text style={styles.statLabel}>Experience</Text>
+      <View style={styles.body}>
+        <View style={styles.identityRow}>
+          <Text style={styles.name}>Maya Cohen</Text>
+          <Text style={styles.dot}>·</Text>
+          <Text style={styles.meta}>0.4 km away</Text>
+          <Text style={styles.dot}>·</Text>
+          <Ionicons name="star" size={13} color={colors.star} />
+          <Text style={styles.meta}>4.9</Text>
         </View>
-        <View style={styles.statBox}>
-          <Text style={styles.statValue}>240+</Text>
-          <Text style={styles.statLabel}>Walks done</Text>
-        </View>
-        <View style={styles.statBox}>
-          <Text style={styles.statValue}>₪45</Text>
-          <Text style={styles.statLabel}>Per walk</Text>
-        </View>
-      </View>
 
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>About</Text>
         <Text style={styles.bio}>
           Hi! I&apos;m Maya, a dog lover with 3 years of experience walking dogs of all sizes
           and temperaments. I&apos;m available mornings and evenings, and I always send photo
           updates during the walk.
         </Text>
-      </View>
 
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Services</Text>
-        <View style={styles.servicesWrap}>
-          {SERVICES.map((service) => (
-            <View key={service} style={styles.serviceChip}>
-              <Text style={styles.serviceChipText}>{service}</Text>
+        <View style={styles.statsRow}>
+          <View style={styles.statCard}>
+            <Text style={styles.statValue}>240+</Text>
+            <Text style={styles.statLabel}>walks completed</Text>
+          </View>
+          <View style={styles.statCard}>
+            <Text style={styles.statValue}>₪45</Text>
+            <Text style={styles.statLabel}>price per walk</Text>
+          </View>
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Reviews</Text>
+          {REVIEWS.map((review) => (
+            <View key={review.id} style={styles.reviewCard}>
+              <Image source={{ uri: review.avatar }} style={styles.reviewAvatar} />
+              <View style={styles.reviewBody}>
+                <View style={styles.reviewHeaderRow}>
+                  <Text style={styles.reviewAuthor}>{review.author}</Text>
+                  <Stars rating={review.rating} />
+                </View>
+                <Text style={styles.reviewText}>{review.text}</Text>
+              </View>
             </View>
           ))}
         </View>
-      </View>
 
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Reviews</Text>
-        {REVIEWS.map((review) => (
-          <View key={review.id} style={styles.reviewCard}>
-            <Text style={styles.reviewAuthor}>{review.author}</Text>
-            <Text style={styles.reviewText}>{review.text}</Text>
-          </View>
-        ))}
+        <TouchableOpacity style={styles.bookButton}>
+          <Text style={styles.bookButtonText}>book a walk</Text>
+        </TouchableOpacity>
       </View>
-
-      <TouchableOpacity style={styles.bookButton}>
-        <Text style={styles.bookButtonText}>Book a walk</Text>
-      </TouchableOpacity>
       <StatusBar style="auto" />
     </ScrollView>
   );
@@ -82,105 +116,129 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
   },
   content: {
-    padding: 24,
-    paddingTop: 64,
     paddingBottom: 48,
   },
-  header: {
+  headerWrap: {
     alignItems: 'center',
-    marginBottom: 24,
+    marginBottom: AVATAR_SIZE / 2 + 12,
   },
-  avatar: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    backgroundColor: colors.primaryTint,
-    marginBottom: 12,
+  gradient: {
+    width: '100%',
+    height: 150,
   },
-  name: {
-    fontSize: 22,
-    fontWeight: '700',
-  },
-  tagline: {
-    fontSize: 14,
-    color: colors.textSecondary,
-    marginTop: 4,
-  },
-  ratingRow: {
+  verifiedBadge: {
+    position: 'absolute',
+    top: 54,
+    right: 20,
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 8,
+    gap: 4,
+    backgroundColor: colors.white,
+    borderRadius: 16,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
   },
-  rating: {
-    fontSize: 15,
+  verifiedText: {
+    fontSize: 11,
     fontWeight: '700',
     color: colors.primary,
   },
-  ratingCount: {
-    fontSize: 13,
-    color: colors.textSecondary,
-    marginLeft: 6,
+  avatar: {
+    position: 'absolute',
+    top: 150 - AVATAR_SIZE / 2,
+    width: AVATAR_SIZE,
+    height: AVATAR_SIZE,
+    borderRadius: AVATAR_SIZE / 2,
+    borderWidth: 4,
+    borderColor: colors.white,
   },
-  statsRow: {
+  body: {
+    paddingHorizontal: 24,
+  },
+  identityRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    backgroundColor: colors.surfaceAlt,
-    borderRadius: 14,
-    padding: 16,
-    marginBottom: 24,
-  },
-  statBox: {
     alignItems: 'center',
-    flex: 1,
+    justifyContent: 'center',
+    gap: 5,
+    flexWrap: 'wrap',
   },
-  statValue: {
-    fontSize: 16,
+  name: {
+    fontSize: 20,
     fontWeight: '700',
   },
-  statLabel: {
-    fontSize: 12,
+  dot: {
     color: colors.textSecondary,
-    marginTop: 2,
   },
-  section: {
-    marginBottom: 24,
-  },
-  sectionTitle: {
-    fontSize: 16,
-    fontWeight: '700',
-    marginBottom: 10,
+  meta: {
+    fontSize: 14,
+    color: colors.textSecondary,
   },
   bio: {
     fontSize: 14,
     lineHeight: 20,
     color: colors.textPrimary,
+    textAlign: 'center',
+    marginTop: 14,
   },
-  servicesWrap: {
+  statsRow: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
+    gap: 12,
+    marginTop: 22,
   },
-  serviceChip: {
-    backgroundColor: colors.surface,
-    borderRadius: 20,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+  statCard: {
+    flex: 1,
+    alignItems: 'center',
+    backgroundColor: colors.surfaceAlt,
+    borderRadius: 14,
+    paddingVertical: 16,
   },
-  serviceChipText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: colors.textPrimary,
+  statValue: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: colors.primary,
+  },
+  statLabel: {
+    fontSize: 12,
+    color: colors.textSecondary,
+    marginTop: 4,
+  },
+  section: {
+    marginTop: 28,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    marginBottom: 12,
   },
   reviewCard: {
+    flexDirection: 'row',
     backgroundColor: colors.surfaceAlt,
     borderRadius: 12,
     padding: 14,
     marginBottom: 10,
   },
+  reviewAvatar: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    marginRight: 12,
+  },
+  reviewBody: {
+    flex: 1,
+  },
+  reviewHeaderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 4,
+  },
   reviewAuthor: {
     fontWeight: '700',
     fontSize: 13,
-    marginBottom: 4,
+  },
+  starsRow: {
+    flexDirection: 'row',
+    gap: 1,
   },
   reviewText: {
     fontSize: 13,
@@ -191,7 +249,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     paddingVertical: 14,
     alignItems: 'center',
-    marginTop: 8,
+    marginTop: 28,
   },
   bookButtonText: {
     color: colors.white,
