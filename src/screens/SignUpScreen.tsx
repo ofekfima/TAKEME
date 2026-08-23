@@ -5,14 +5,14 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 
 import Logo from '../components/Logo';
+import Text from '../components/Text';
+import TextInput from '../components/TextInput';
 import { colors } from '../theme/colors';
 
 type Role = 'owner' | 'walker';

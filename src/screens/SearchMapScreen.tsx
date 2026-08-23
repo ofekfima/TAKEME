@@ -1,11 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import MapBackground from '../components/MapBackground';
+import Text from '../components/Text';
+import TextInput from '../components/TextInput';
 import { colors } from '../theme/colors';
 import type { RootStackParamList } from '../navigation/types';
 

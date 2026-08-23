@@ -4,7 +4,6 @@ import {
   Image,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -13,6 +12,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import BackButton from '../components/BackButton';
+import Text from '../components/Text';
 import { colors } from '../theme/colors';
 import type { RootStackParamList } from '../navigation/types';
 

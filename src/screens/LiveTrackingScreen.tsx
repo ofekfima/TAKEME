@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useRef } from 'react';
-import { Animated, Easing, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, Easing, Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
@@ -8,6 +8,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import BackButton from '../components/BackButton';
 import MapBackground from '../components/MapBackground';
+import Text from '../components/Text';
 import { colors } from '../theme/colors';
 import type { RootStackParamList } from '../navigation/types';
 
