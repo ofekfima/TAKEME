@@ -2,8 +2,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
+import MapBackground from '../components/MapBackground';
 import { colors } from '../theme/colors';
+import type { RootStackParamList } from '../navigation/types';
 
 const SELECTED_WALKER = {
   name: 'Maya Cohen',
@@ -19,47 +23,28 @@ const WALKER_PINS: { id: string; top: ViewStyle['top']; left: ViewStyle['left'];
   { id: '3', top: '58%', left: '30%', avatar: 'https://i.pravatar.cc/150?img=47' },
 ];
 
-const ROADS: ViewStyle[] = [
-  { top: '18%', left: 0, right: 0, height: 10 },
-  { top: '46%', left: 0, right: 0, height: 14 },
-  { top: '74%', left: 0, right: 0, height: 8 },
-  { top: 0, bottom: 0, left: '30%', width: 12 },
-  { top: 0, bottom: 0, left: '66%', width: 10 },
-];
-
-const BUILDINGS: ViewStyle[] = [
-  { top: '6%', left: '8%', width: 46, height: 30 },
-  { top: '6%', left: '42%', width: 60, height: 22 },
-  { top: '26%', left: '76%', width: 40, height: 34 },
-  { top: '52%', left: '10%', width: 36, height: 40 },
-  { top: '58%', left: '46%', width: 50, height: 26 },
-  { top: '80%', left: '74%', width: 44, height: 28 },
-  { top: '4%', left: '78%', width: 30, height: 24 },
-];
-
 export default function SearchMapScreen() {
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
   return (
     <View style={styles.container}>
-      <View style={styles.map}>
-        {ROADS.map((road, index) => (
-          <View key={`road-${index}`} style={[styles.road, road]} />
-        ))}
-        {BUILDINGS.map((building, index) => (
-          <View key={`building-${index}`} style={[styles.building, building]} />
-        ))}
-
+      <MapBackground style={styles.map}>
         <View style={styles.userLocation}>
           <View style={styles.userHalo} />
           <View style={styles.userDot} />
         </View>
 
         {WALKER_PINS.map((pin) => (
-          <View key={pin.id} style={[styles.walkerPin, { top: pin.top, left: pin.left }]}>
+          <TouchableOpacity
+            key={pin.id}
+            style={[styles.walkerPin, { top: pin.top, left: pin.left }]}
+            onPress={() => navigation.navigate('WalkerProfile')}
+          >
             <View style={styles.walkerPinAvatarWrap}>
               <Image source={{ uri: pin.avatar }} style={styles.walkerPinAvatar} />
             </View>
             <View style={styles.walkerPinTail} />
-          </View>
+          </TouchableOpacity>
         ))}
 
         <View style={styles.zoomControls}>
@@ -71,14 +56,14 @@ export default function SearchMapScreen() {
             <Ionicons name="remove" size={20} color={colors.textPrimary} />
           </TouchableOpacity>
         </View>
-      </View>
+      </MapBackground>
 
       <View style={styles.searchBar}>
         <Ionicons name="search" size={18} color={colors.textSecondary} />
         <TextInput style={styles.searchInput} placeholder="Search for a dog walker nearby" />
       </View>
 
-      <View style={styles.sheet}>
+      <TouchableOpacity style={styles.sheet} onPress={() => navigation.navigate('WalkerProfile')}>
         <View style={styles.sheetHandle} />
         <View style={styles.sheetContent}>
           <Image source={{ uri: SELECTED_WALKER.avatar }} style={styles.sheetAvatar} />
@@ -93,7 +78,7 @@ export default function SearchMapScreen() {
             </View>
           </View>
         </View>
-      </View>
+      </TouchableOpacity>
       <StatusBar style="auto" />
     </View>
   );
@@ -106,17 +91,6 @@ const styles = StyleSheet.create({
   },
   map: {
     height: '56%',
-    backgroundColor: colors.map.background,
-    overflow: 'hidden',
-  },
-  road: {
-    position: 'absolute',
-    backgroundColor: colors.map.road,
-  },
-  building: {
-    position: 'absolute',
-    backgroundColor: colors.map.building,
-    borderRadius: 3,
   },
   userLocation: {
     position: 'absolute',
@@ -169,6 +143,7 @@ const styles = StyleSheet.create({
     borderRightColor: 'transparent',
     borderTopColor: colors.primary,
     marginTop: -1,
+    alignSelf: 'center',
   },
   zoomControls: {
     position: 'absolute',

@@ -2,8 +2,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
+import BackButton from '../components/BackButton';
 import { colors } from '../theme/colors';
+import type { RootStackParamList } from '../navigation/types';
 
 const AVATAR_SIZE = 110;
 
@@ -40,6 +44,8 @@ function Stars({ rating }: { rating: number }) {
 }
 
 export default function DogWalkerProfileScreen() {
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.headerWrap}>
@@ -47,6 +53,7 @@ export default function DogWalkerProfileScreen() {
           colors={[colors.gradientStart, colors.gradientEnd]}
           style={styles.gradient}
         >
+          <BackButton tone="light" style={styles.backButton} />
           <View style={styles.verifiedBadge}>
             <Ionicons name="shield-checkmark" size={13} color={colors.primary} />
             <Text style={styles.verifiedText}>verified</Text>
@@ -101,7 +108,10 @@ export default function DogWalkerProfileScreen() {
           ))}
         </View>
 
-        <TouchableOpacity style={styles.bookButton}>
+        <TouchableOpacity
+          style={styles.bookButton}
+          onPress={() => navigation.navigate('Booking')}
+        >
           <Text style={styles.bookButtonText}>book a walk</Text>
         </TouchableOpacity>
       </View>
@@ -125,6 +135,11 @@ const styles = StyleSheet.create({
   gradient: {
     width: '100%',
     height: 150,
+  },
+  backButton: {
+    position: 'absolute',
+    top: 54,
+    left: 20,
   },
   verifiedBadge: {
     position: 'absolute',
