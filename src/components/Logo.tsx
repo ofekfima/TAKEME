@@ -1,5 +1,6 @@
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import Text from './Text';
 import { colors } from '../theme/colors';
@@ -9,21 +10,15 @@ type LogoProps = {
 };
 
 export default function Logo({ withSlogan = true }: LogoProps) {
+  const { t } = useTranslation();
+
   return (
     <View style={styles.container}>
-      <View style={styles.row}>
-        <View style={styles.pinWrap}>
-          <Ionicons name="location" size={40} color={colors.logoPurple} />
-          <MaterialCommunityIcons
-            name="paw"
-            size={14}
-            color={colors.white}
-            style={styles.paw}
-          />
-        </View>
-        <Text style={styles.wordmark}>takeme</Text>
+      <View style={styles.badge}>
+        <MaterialCommunityIcons name="paw" size={24} color={colors.white} />
       </View>
-      {withSlogan && <Text style={styles.slogan}>find a dog walker nearby</Text>}
+      <Text style={styles.wordmark}>takeme</Text>
+      {withSlogan && <Text style={styles.slogan}>{t('logo.slogan')}</Text>}
     </View>
   );
 }
@@ -32,25 +27,19 @@ const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
   },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  pinWrap: {
-    width: 40,
-    height: 40,
+  badge: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: colors.logoPurple,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  paw: {
-    position: 'absolute',
-    top: 8,
+    marginBottom: 10,
   },
   wordmark: {
     fontSize: 20,
     fontWeight: '700',
     color: colors.textPrimary,
-    marginLeft: 4,
   },
   slogan: {
     fontSize: 13,

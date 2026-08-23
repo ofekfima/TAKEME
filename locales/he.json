@@ -1,0 +1,68 @@
+{
+  "logo": {
+    "slogan": "מוצאים דוג ווקר בסביבה"
+  },
+  "nav": {
+    "tabSignUp": "הרשמה",
+    "tabSearch": "חיפוש",
+    "tabProfile": "פרופיל"
+  },
+  "auth": {
+    "welcomeTitle": "ברוכים הבאים! בואו נצא להליכה",
+    "welcomeSubtitle": "צרו חשבון כדי למצוא דוג ווקר או להפוך לאחד",
+    "roleOwner": "יש לי כלב",
+    "roleWalker": "אני דוג ווקר",
+    "emailLabel": "אימייל",
+    "emailPlaceholder": "name@email.com",
+    "passwordLabel": "סיסמה",
+    "createAccount": "צור חשבון",
+    "hasAccount": "כבר יש לך חשבון? ",
+    "logIn": "התחברי"
+  },
+  "search": {
+    "placeholder": "חיפוש דוג ווקר בקרבתך"
+  },
+  "profile": {
+    "verified": "מאומת",
+    "statsWalksCompleted": "הליכות שבוצעו",
+    "statsPricePerWalk": "מחיר להליכה",
+    "reviewsTitle": "ביקורות",
+    "bookButton": "הזמן הליכה"
+  },
+  "booking": {
+    "headerTitle": "הזמנת הליכה",
+    "whichDog": "איזה כלב?",
+    "pickDate": "בחר/י תאריך",
+    "pickTime": "בחר/י שעה",
+    "duration": "משך זמן",
+    "durationLabel": "{{minutes}} דק'",
+    "walkPrice": "מחיר הליכה",
+    "serviceFee": "עמלת שירות",
+    "total": "סה\"כ",
+    "confirmButton": "אישור הזמנה",
+    "days": ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"]
+  },
+  "chat": {
+    "statusWalking": "מטייל/ת עם {{dog}} כרגע",
+    "messagePlaceholder": "הודעה"
+  },
+  "tracking": {
+    "liveBadge": "שידור חי · {{minutes}} דק'",
+    "walkingAction": "מטייל/ת עם {{dog}}",
+    "distanceCovered": "{{distance}} הושלמו עד כה",
+    "statElapsed": "זמן שחלף",
+    "statRemaining": "זמן שנותר",
+    "statDistance": "מרחק"
+  },
+  "user": {
+    "memberSince": "חבר/ה מאז {{date}}",
+    "myDog": "הכלב שלי",
+    "dogAge": "בן/בת {{age}}",
+    "menuBookings": "ההזמנות שלי",
+    "menuPayments": "אמצעי תשלום",
+    "menuReviews": "ביקורות שכתבתי",
+    "menuNotifications": "התראות",
+    "menuSettings": "הגדרות",
+    "logOut": "התנתקות"
+  }
+}

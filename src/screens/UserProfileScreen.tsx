@@ -1,37 +1,45 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { useTranslation } from 'react-i18next';
 
+import LanguageToggle from '../components/LanguageToggle';
 import Text from '../components/Text';
+import { useIsRTL } from '../i18n/rtl';
 import { colors } from '../theme/colors';
 
 const USER = {
   name: 'Noa Levi',
-  joined: 'Member since March 2024',
+  joinedDate: 'March 2024',
   avatar: 'https://i.pravatar.cc/220?img=48',
 };
 
 const DOG = {
   name: 'Rocky',
   breed: 'Labrador',
-  age: '2 years old',
+  age: 2,
 };
 
-const MENU_ITEMS: { id: string; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-  { id: 'bookings', label: 'My bookings', icon: 'calendar-outline' },
-  { id: 'payments', label: 'Payment methods', icon: 'card-outline' },
-  { id: 'reviews', label: 'Reviews I wrote', icon: 'star-outline' },
-  { id: 'notifications', label: 'Notifications', icon: 'notifications-outline' },
-  { id: 'settings', label: 'Settings', icon: 'settings-outline' },
+const MENU_ITEMS: { id: string; labelKey: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+  { id: 'bookings', labelKey: 'user.menuBookings', icon: 'calendar-outline' },
+  { id: 'payments', labelKey: 'user.menuPayments', icon: 'card-outline' },
+  { id: 'reviews', labelKey: 'user.menuReviews', icon: 'star-outline' },
+  { id: 'notifications', labelKey: 'user.menuNotifications', icon: 'notifications-outline' },
+  { id: 'settings', labelKey: 'user.menuSettings', icon: 'settings-outline' },
 ];
 
 export default function UserProfileScreen() {
+  const { t } = useTranslation();
+  const isRTL = useIsRTL();
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <LanguageToggle style={styles.languageToggle} />
+
       <View style={styles.header}>
         <Image source={{ uri: USER.avatar }} style={styles.avatar} />
         <Text style={styles.name}>{USER.name}</Text>
-        <Text style={styles.joined}>{USER.joined}</Text>
+        <Text style={styles.joined}>{t('user.memberSince', { date: USER.joinedDate })}</Text>
       </View>
 
       <View style={styles.dogCard}>
@@ -39,11 +47,11 @@ export default function UserProfileScreen() {
           <MaterialCommunityIcons name="dog" size={22} color={colors.primary} />
         </View>
         <View style={styles.dogInfo}>
-          <Text style={styles.dogLabel}>My dog</Text>
+          <Text style={styles.dogLabel}>{t('user.myDog')}</Text>
           <Text style={styles.dogName}>
             {DOG.name} · {DOG.breed}
           </Text>
-          <Text style={styles.dogAge}>{DOG.age}</Text>
+          <Text style={styles.dogAge}>{t('user.dogAge', { age: DOG.age })}</Text>
         </View>
       </View>
 
@@ -53,15 +61,19 @@ export default function UserProfileScreen() {
             <View style={styles.menuIconWrap}>
               <Ionicons name={item.icon} size={18} color={colors.primary} />
             </View>
-            <Text style={styles.menuLabel}>{item.label}</Text>
-            <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
+            <Text style={styles.menuLabel}>{t(item.labelKey)}</Text>
+            <Ionicons
+              name={isRTL ? 'chevron-back' : 'chevron-forward'}
+              size={18}
+              color={colors.textSecondary}
+            />
           </TouchableOpacity>
         ))}
       </View>
 
       <TouchableOpacity style={styles.logoutButton}>
         <Ionicons name="log-out-outline" size={18} color={colors.textSecondary} />
-        <Text style={styles.logoutText}>log out</Text>
+        <Text style={styles.logoutText}>{t('user.logOut')}</Text>
       </TouchableOpacity>
       <StatusBar style="auto" />
     </ScrollView>
@@ -77,6 +89,10 @@ const styles = StyleSheet.create({
     padding: 24,
     paddingTop: 64,
     paddingBottom: 48,
+  },
+  languageToggle: {
+    alignSelf: 'flex-end',
+    marginBottom: 12,
   },
   header: {
     alignItems: 'center',
@@ -112,7 +128,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primaryTint,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 14,
+    marginEnd: 14,
   },
   dogInfo: {
     flex: 1,
@@ -152,7 +168,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primaryTint,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 12,
+    marginEnd: 12,
   },
   menuLabel: {
     flex: 1,

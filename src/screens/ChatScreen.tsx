@@ -12,8 +12,10 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useTranslation } from 'react-i18next';
 
 import BackButton from '../components/BackButton';
+import LanguageToggle from '../components/LanguageToggle';
 import Text from '../components/Text';
 import TextInput from '../components/TextInput';
 import { colors } from '../theme/colors';
@@ -37,6 +39,7 @@ const INITIAL_MESSAGES: Message[] = [
 
 export default function ChatScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const { t } = useTranslation();
   const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
   const [draft, setDraft] = useState('');
 
@@ -56,10 +59,14 @@ export default function ChatScreen() {
         <BackButton />
         <Image source={{ uri: WALKER.avatar }} style={styles.headerAvatar} />
         <View style={styles.headerInfo}>
-          <Text style={styles.headerName}>{WALKER.name}</Text>
+          <Text style={styles.headerName} numberOfLines={1}>
+            {WALKER.name}
+          </Text>
           <View style={styles.statusRow}>
             <View style={styles.liveDot} />
-            <Text style={styles.statusText}>walking rocky now</Text>
+            <Text style={styles.statusText} numberOfLines={1}>
+              {t('chat.statusWalking', { dog: 'Rocky' })}
+            </Text>
           </View>
         </View>
         <TouchableOpacity
@@ -68,6 +75,7 @@ export default function ChatScreen() {
         >
           <Ionicons name="location" size={20} color={colors.primary} />
         </TouchableOpacity>
+        <LanguageToggle />
       </View>
 
       <ScrollView contentContainerStyle={styles.messages}>
@@ -95,7 +103,7 @@ export default function ChatScreen() {
       <View style={styles.inputRow}>
         <TextInput
           style={styles.input}
-          placeholder="Message"
+          placeholder={t('chat.messagePlaceholder')}
           value={draft}
           onChangeText={setDraft}
           onSubmitEditing={handleSend}
@@ -131,6 +139,7 @@ const styles = StyleSheet.create({
   },
   headerInfo: {
     flex: 1,
+    minWidth: 0,
   },
   headerName: {
     fontSize: 15,

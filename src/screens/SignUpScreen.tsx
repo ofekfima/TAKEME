@@ -1,4 +1,4 @@
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useState } from 'react';
 import {
   KeyboardAvoidingView,
@@ -9,7 +9,9 @@ import {
   View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { useTranslation } from 'react-i18next';
 
+import LanguageToggle from '../components/LanguageToggle';
 import Logo from '../components/Logo';
 import Text from '../components/Text';
 import TextInput from '../components/TextInput';
@@ -18,6 +20,7 @@ import { colors } from '../theme/colors';
 type Role = 'owner' | 'walker';
 
 export default function SignUpScreen() {
+  const { t } = useTranslation();
   const [role, setRole] = useState<Role>('owner');
 
   return (
@@ -26,62 +29,70 @@ export default function SignUpScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView contentContainerStyle={styles.container}>
-        <Logo />
+        <View style={styles.card}>
+          <LanguageToggle style={styles.languageToggle} />
 
-        <Text style={styles.title}>welcome! let&apos;s get you walking</Text>
+          <Logo />
 
-        <View style={styles.roleSwitch}>
-          <TouchableOpacity
-            style={[styles.roleButton, role === 'owner' && styles.roleButtonActive]}
-            onPress={() => setRole('owner')}
-          >
-            <MaterialCommunityIcons
-              name="paw"
-              size={16}
-              color={role === 'owner' ? colors.white : colors.textSecondary}
-            />
-            <Text style={[styles.roleButtonText, role === 'owner' && styles.roleButtonTextActive]}>
-              i have a dog
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={[styles.roleButton, role === 'walker' && styles.roleButtonActive]}
-            onPress={() => setRole('walker')}
-          >
-            <MaterialCommunityIcons
-              name="walk"
-              size={16}
-              color={role === 'walker' ? colors.white : colors.textSecondary}
-            />
-            <Text
-              style={[styles.roleButtonText, role === 'walker' && styles.roleButtonTextActive]}
+          <Text style={styles.title}>{t('auth.welcomeTitle')}</Text>
+          <Text style={styles.subtitle}>{t('auth.welcomeSubtitle')}</Text>
+
+          <View style={styles.roleSwitch}>
+            <TouchableOpacity
+              style={[styles.roleButton, role === 'owner' && styles.roleButtonActive]}
+              onPress={() => setRole('owner')}
             >
-              i&apos;m a walker
-            </Text>
-          </TouchableOpacity>
-        </View>
+              <MaterialCommunityIcons
+                name="paw"
+                size={16}
+                color={role === 'owner' ? colors.primary : colors.textSecondary}
+              />
+              <Text
+                style={[styles.roleButtonText, role === 'owner' && styles.roleButtonTextActive]}
+              >
+                {t('auth.roleOwner')}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.roleButton, role === 'walker' && styles.roleButtonActive]}
+              onPress={() => setRole('walker')}
+            >
+              <MaterialCommunityIcons
+                name="walk"
+                size={16}
+                color={role === 'walker' ? colors.primary : colors.textSecondary}
+              />
+              <Text
+                style={[styles.roleButtonText, role === 'walker' && styles.roleButtonTextActive]}
+              >
+                {t('auth.roleWalker')}
+              </Text>
+            </TouchableOpacity>
+          </View>
 
-        <View style={styles.form}>
-          <Text style={styles.label}>Email</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="jane@example.com"
-            keyboardType="email-address"
-            autoCapitalize="none"
-          />
+          <View style={styles.form}>
+            <Text style={styles.label}>{t('auth.emailLabel')}</Text>
+            <TextInput
+              style={styles.input}
+              placeholder={t('auth.emailPlaceholder')}
+              keyboardType="email-address"
+              autoCapitalize="none"
+            />
 
-          <Text style={styles.label}>Password</Text>
-          <TextInput style={styles.input} placeholder="••••••••" secureTextEntry />
+            <Text style={styles.label}>{t('auth.passwordLabel')}</Text>
+            <TextInput style={styles.input} placeholder="••••••••" secureTextEntry />
 
-          <TouchableOpacity style={styles.submitButton}>
-            <Text style={styles.submitButtonText}>create account</Text>
-          </TouchableOpacity>
+            <TouchableOpacity style={styles.submitButton}>
+              <Text style={styles.submitButtonText}>{t('auth.createAccount')}</Text>
+            </TouchableOpacity>
 
-          <TouchableOpacity style={styles.loginRow}>
-            <Text style={styles.loginText}>already have an account? </Text>
-            <Text style={styles.loginLink}>log in</Text>
-            <Ionicons name="chevron-forward" size={14} color={colors.primary} />
-          </TouchableOpacity>
+            <View style={styles.loginRow}>
+              <Text style={styles.loginText}>{t('auth.hasAccount')}</Text>
+              <TouchableOpacity>
+                <Text style={styles.loginLink}>{t('auth.logIn')}</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
         </View>
       </ScrollView>
       <StatusBar style="auto" />
@@ -92,27 +103,47 @@ export default function SignUpScreen() {
 const styles = StyleSheet.create({
   flex: {
     flex: 1,
-    backgroundColor: colors.white,
+    backgroundColor: colors.pageBackground,
   },
   container: {
     flexGrow: 1,
+    padding: 20,
+    paddingTop: 48,
+    justifyContent: 'center',
+  },
+  card: {
+    backgroundColor: colors.white,
+    borderRadius: 24,
     padding: 24,
-    paddingTop: 64,
+    paddingTop: 20,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 20,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 3,
+  },
+  languageToggle: {
+    alignSelf: 'flex-end',
+    marginBottom: 12,
   },
   title: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: '700',
     color: colors.textPrimary,
     textAlign: 'center',
-    marginTop: 28,
-    marginBottom: 28,
+    marginTop: 20,
+  },
+  subtitle: {
+    fontSize: 13,
+    color: colors.textSecondary,
+    textAlign: 'center',
+    marginTop: 6,
+    marginBottom: 24,
   },
   roleSwitch: {
     flexDirection: 'row',
-    backgroundColor: colors.surface,
-    borderRadius: 14,
-    padding: 4,
-    marginBottom: 28,
+    gap: 10,
+    marginBottom: 24,
   },
   roleButton: {
     flex: 1,
@@ -121,10 +152,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
     paddingVertical: 12,
-    borderRadius: 11,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'transparent',
+    backgroundColor: colors.surface,
   },
   roleButtonActive: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.white,
+    borderColor: colors.primary,
   },
   roleButtonText: {
     fontWeight: '600',
@@ -132,7 +167,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   roleButtonTextActive: {
-    color: colors.white,
+    color: colors.primary,
   },
   form: {
     gap: 4,

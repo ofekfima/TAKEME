@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { useTranslation } from 'react-i18next';
 
 import SignUpScreen from '../screens/SignUpScreen';
 import SearchMapScreen from '../screens/SearchMapScreen';
@@ -23,6 +24,8 @@ const TAB_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
 };
 
 function MainTabs() {
+  const { t } = useTranslation();
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -35,9 +38,17 @@ function MainTabs() {
         ),
       })}
     >
-      <Tab.Screen name="SignUp" component={SignUpScreen} options={{ title: 'Sign Up' }} />
-      <Tab.Screen name="Search" component={SearchMapScreen} options={{ title: 'Search' }} />
-      <Tab.Screen name="MyProfile" component={UserProfileScreen} options={{ title: 'Profile' }} />
+      <Tab.Screen
+        name="SignUp"
+        component={SignUpScreen}
+        options={{ title: t('nav.tabSignUp'), tabBarStyle: { display: 'none' } }}
+      />
+      <Tab.Screen name="Search" component={SearchMapScreen} options={{ title: t('nav.tabSearch') }} />
+      <Tab.Screen
+        name="MyProfile"
+        component={UserProfileScreen}
+        options={{ title: t('nav.tabProfile') }}
+      />
     </Tab.Navigator>
   );
 }

@@ -4,9 +4,12 @@ import { StatusBar } from 'expo-status-bar';
 import { Image, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useTranslation } from 'react-i18next';
 
 import BackButton from '../components/BackButton';
+import LanguageToggle from '../components/LanguageToggle';
 import Text from '../components/Text';
+import { edgeStyle, useIsRTL } from '../i18n/rtl';
 import { colors } from '../theme/colors';
 import type { RootStackParamList } from '../navigation/types';
 
@@ -46,6 +49,8 @@ function Stars({ rating }: { rating: number }) {
 
 export default function DogWalkerProfileScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const { t } = useTranslation();
+  const isRTL = useIsRTL();
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -54,10 +59,14 @@ export default function DogWalkerProfileScreen() {
           colors={[colors.gradientStart, colors.gradientEnd]}
           style={styles.gradient}
         >
-          <BackButton tone="light" style={styles.backButton} />
-          <View style={styles.verifiedBadge}>
+          <BackButton tone="light" style={[styles.backButton, edgeStyle(isRTL, 'start', 20)]} />
+          <LanguageToggle
+            tone="light"
+            style={[styles.languageToggle, edgeStyle(isRTL, 'end', 20)]}
+          />
+          <View style={[styles.verifiedBadge, edgeStyle(isRTL, 'end', 20)]}>
             <Ionicons name="shield-checkmark" size={13} color={colors.primary} />
-            <Text style={styles.verifiedText}>verified</Text>
+            <Text style={styles.verifiedText}>{t('profile.verified')}</Text>
           </View>
         </LinearGradient>
         <Image
@@ -85,16 +94,16 @@ export default function DogWalkerProfileScreen() {
         <View style={styles.statsRow}>
           <View style={styles.statCard}>
             <Text style={styles.statValue}>240+</Text>
-            <Text style={styles.statLabel}>walks completed</Text>
+            <Text style={styles.statLabel}>{t('profile.statsWalksCompleted')}</Text>
           </View>
           <View style={styles.statCard}>
             <Text style={styles.statValue}>₪45</Text>
-            <Text style={styles.statLabel}>price per walk</Text>
+            <Text style={styles.statLabel}>{t('profile.statsPricePerWalk')}</Text>
           </View>
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Reviews</Text>
+          <Text style={styles.sectionTitle}>{t('profile.reviewsTitle')}</Text>
           {REVIEWS.map((review) => (
             <View key={review.id} style={styles.reviewCard}>
               <Image source={{ uri: review.avatar }} style={styles.reviewAvatar} />
@@ -113,7 +122,7 @@ export default function DogWalkerProfileScreen() {
           style={styles.bookButton}
           onPress={() => navigation.navigate('Booking')}
         >
-          <Text style={styles.bookButtonText}>book a walk</Text>
+          <Text style={styles.bookButtonText}>{t('profile.bookButton')}</Text>
         </TouchableOpacity>
       </View>
       <StatusBar style="auto" />
@@ -140,12 +149,14 @@ const styles = StyleSheet.create({
   backButton: {
     position: 'absolute',
     top: 54,
-    left: 20,
+  },
+  languageToggle: {
+    position: 'absolute',
+    top: 14,
   },
   verifiedBadge: {
     position: 'absolute',
     top: 54,
-    right: 20,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
@@ -237,7 +248,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    marginRight: 12,
+    marginEnd: 12,
   },
   reviewBody: {
     flex: 1,

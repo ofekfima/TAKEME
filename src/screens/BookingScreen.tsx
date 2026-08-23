@@ -10,8 +10,10 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useTranslation } from 'react-i18next';
 
 import BackButton from '../components/BackButton';
+import LanguageToggle from '../components/LanguageToggle';
 import Text from '../components/Text';
 import { colors } from '../theme/colors';
 import type { RootStackParamList } from '../navigation/types';
@@ -35,8 +37,7 @@ const DURATIONS = [
 
 const SERVICE_FEE = 5;
 
-function buildDates() {
-  const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+function buildDates(dayNames: string[]) {
   const today = new Date();
   return Array.from({ length: 7 }).map((_, offset) => {
     const date = new Date(today);
@@ -47,7 +48,9 @@ function buildDates() {
 
 export default function BookingScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const dates = useMemo(buildDates, []);
+  const { t } = useTranslation();
+  const dayNames = t('booking.days', { returnObjects: true }) as string[];
+  const dates = useMemo(() => buildDates(dayNames), [dayNames]);
 
   const [selectedDog, setSelectedDog] = useState(DOGS[0].id);
   const [selectedDate, setSelectedDate] = useState(dates[0].id);
@@ -61,8 +64,8 @@ export default function BookingScreen() {
     <View style={styles.container}>
       <View style={styles.header}>
         <BackButton />
-        <Text style={styles.headerTitle}>Book a walk</Text>
-        <View style={{ width: 34 }} />
+        <Text style={styles.headerTitle}>{t('booking.headerTitle')}</Text>
+        <LanguageToggle />
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
@@ -76,7 +79,7 @@ export default function BookingScreen() {
           </View>
         </View>
 
-        <Text style={styles.sectionTitle}>Which dog?</Text>
+        <Text style={styles.sectionTitle}>{t('booking.whichDog')}</Text>
         <View style={styles.dogsRow}>
           {DOGS.map((dog) => (
             <TouchableOpacity
@@ -101,7 +104,7 @@ export default function BookingScreen() {
           </TouchableOpacity>
         </View>
 
-        <Text style={styles.sectionTitle}>Pick a date</Text>
+        <Text style={styles.sectionTitle}>{t('booking.pickDate')}</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.datesRow}>
           {dates.map((date) => (
             <TouchableOpacity
@@ -129,7 +132,7 @@ export default function BookingScreen() {
           ))}
         </ScrollView>
 
-        <Text style={styles.sectionTitle}>Pick a time</Text>
+        <Text style={styles.sectionTitle}>{t('booking.pickTime')}</Text>
         <View style={styles.grid}>
           {TIME_SLOTS.map((time) => (
             <TouchableOpacity
@@ -146,7 +149,7 @@ export default function BookingScreen() {
           ))}
         </View>
 
-        <Text style={styles.sectionTitle}>Duration</Text>
+        <Text style={styles.sectionTitle}>{t('booking.duration')}</Text>
         <View style={styles.grid}>
           {DURATIONS.map((option) => (
             <TouchableOpacity
@@ -164,7 +167,7 @@ export default function BookingScreen() {
                   selectedDuration === option.minutes && styles.gridItemTextActive,
                 ]}
               >
-                {option.minutes} min
+                {t('booking.durationLabel', { minutes: option.minutes })}
               </Text>
             </TouchableOpacity>
           ))}
@@ -172,15 +175,15 @@ export default function BookingScreen() {
 
         <View style={styles.priceBreakdown}>
           <View style={styles.priceRow}>
-            <Text style={styles.priceLabel}>Walk price</Text>
+            <Text style={styles.priceLabel}>{t('booking.walkPrice')}</Text>
             <Text style={styles.priceValue}>₪{duration.price}</Text>
           </View>
           <View style={styles.priceRow}>
-            <Text style={styles.priceLabel}>Service fee</Text>
+            <Text style={styles.priceLabel}>{t('booking.serviceFee')}</Text>
             <Text style={styles.priceValue}>₪{SERVICE_FEE}</Text>
           </View>
           <View style={[styles.priceRow, styles.priceTotalRow]}>
-            <Text style={styles.priceTotalLabel}>Total</Text>
+            <Text style={styles.priceTotalLabel}>{t('booking.total')}</Text>
             <Text style={styles.priceTotalValue}>₪{total}</Text>
           </View>
         </View>
@@ -189,7 +192,7 @@ export default function BookingScreen() {
           style={styles.confirmButton}
           onPress={() => navigation.navigate('Chat')}
         >
-          <Text style={styles.confirmButtonText}>confirm booking</Text>
+          <Text style={styles.confirmButtonText}>{t('booking.confirmButton')}</Text>
         </TouchableOpacity>
       </ScrollView>
       <StatusBar style="auto" />
@@ -230,7 +233,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    marginRight: 12,
+    marginEnd: 12,
   },
   walkerInfo: {
     flex: 1,
@@ -294,7 +297,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     width: 54,
     paddingVertical: 10,
-    marginRight: 10,
+    marginEnd: 10,
   },
   dateChipActive: {
     backgroundColor: colors.primary,

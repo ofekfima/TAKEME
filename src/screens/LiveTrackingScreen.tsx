@@ -5,10 +5,13 @@ import type { ViewStyle } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useTranslation } from 'react-i18next';
 
 import BackButton from '../components/BackButton';
+import LanguageToggle from '../components/LanguageToggle';
 import MapBackground from '../components/MapBackground';
 import Text from '../components/Text';
+import { edgeStyle, useIsRTL } from '../i18n/rtl';
 import { colors } from '../theme/colors';
 import type { RootStackParamList } from '../navigation/types';
 
@@ -31,7 +34,8 @@ const CURRENT_POSITION: { top: ViewStyle['top']; left: ViewStyle['left'] } = {
   left: '60%',
 };
 
-function LiveBadge() {
+function LiveBadge({ isRTL }: { isRTL: boolean }) {
+  const { t } = useTranslation();
   const pulse = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -51,24 +55,30 @@ function LiveBadge() {
   const opacity = pulse.interpolate({ inputRange: [0, 1], outputRange: [0.6, 0] });
 
   return (
-    <View style={styles.liveBadge}>
+    <View style={[styles.liveBadge, edgeStyle(isRTL, 'end', 20)]}>
       <View style={styles.liveDotWrap}>
         <Animated.View style={[styles.livePulse, { transform: [{ scale }], opacity }]} />
         <View style={styles.liveDot} />
       </View>
-      <Text style={styles.liveText}>LIVE · 12 min</Text>
+      <Text style={styles.liveText}>{t('tracking.liveBadge', { minutes: 12 })}</Text>
     </View>
   );
 }
 
 export default function LiveTrackingScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const { t } = useTranslation();
+  const isRTL = useIsRTL();
 
   return (
     <View style={styles.container}>
       <MapBackground style={styles.map}>
-        <BackButton tone="light" style={styles.backButton} />
-        <LiveBadge />
+        <BackButton tone="light" style={[styles.backButton, edgeStyle(isRTL, 'start', 20)]} />
+        <LanguageToggle
+          tone="light"
+          style={[styles.languageToggle, edgeStyle(isRTL, 'end', 20)]}
+        />
+        <LiveBadge isRTL={isRTL} />
 
         {ROUTE_DOTS.map((dot, index) => (
           <View key={index} style={[styles.routeDot, { top: dot.top, left: dot.left }]} />
@@ -85,8 +95,10 @@ export default function LiveTrackingScreen() {
           <Image source={{ uri: WALKER.avatar }} style={styles.cardAvatar} />
           <View style={styles.cardInfo}>
             <Text style={styles.cardName}>{WALKER.name}</Text>
-            <Text style={styles.cardAction}>is walking Rocky</Text>
-            <Text style={styles.cardDistance}>1.2 km covered so far</Text>
+            <Text style={styles.cardAction}>{t('tracking.walkingAction', { dog: 'Rocky' })}</Text>
+            <Text style={styles.cardDistance}>
+              {t('tracking.distanceCovered', { distance: '1.2 km' })}
+            </Text>
           </View>
           <TouchableOpacity
             style={styles.chatButton}
@@ -99,15 +111,15 @@ export default function LiveTrackingScreen() {
         <View style={styles.statsRow}>
           <View style={styles.statCard}>
             <Text style={styles.statValue}>18 min</Text>
-            <Text style={styles.statLabel}>elapsed</Text>
+            <Text style={styles.statLabel}>{t('tracking.statElapsed')}</Text>
           </View>
           <View style={styles.statCard}>
             <Text style={styles.statValue}>12 min</Text>
-            <Text style={styles.statLabel}>remaining</Text>
+            <Text style={styles.statLabel}>{t('tracking.statRemaining')}</Text>
           </View>
           <View style={styles.statCard}>
             <Text style={styles.statValue}>1.2 km</Text>
-            <Text style={styles.statLabel}>distance</Text>
+            <Text style={styles.statLabel}>{t('tracking.statDistance')}</Text>
           </View>
         </View>
       </View>
@@ -127,12 +139,14 @@ const styles = StyleSheet.create({
   backButton: {
     position: 'absolute',
     top: 56,
-    left: 20,
+  },
+  languageToggle: {
+    position: 'absolute',
+    top: 14,
   },
   liveBadge: {
     position: 'absolute',
     top: 56,
-    right: 20,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
@@ -205,7 +219,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    marginRight: 12,
+    marginEnd: 12,
   },
   cardInfo: {
     flex: 1,

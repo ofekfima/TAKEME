@@ -4,10 +4,13 @@ import type { ViewStyle } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useTranslation } from 'react-i18next';
 
+import LanguageToggle from '../components/LanguageToggle';
 import MapBackground from '../components/MapBackground';
 import Text from '../components/Text';
 import TextInput from '../components/TextInput';
+import { edgeStyle, useIsRTL } from '../i18n/rtl';
 import { colors } from '../theme/colors';
 import type { RootStackParamList } from '../navigation/types';
 
@@ -27,10 +30,14 @@ const WALKER_PINS: { id: string; top: ViewStyle['top']; left: ViewStyle['left'];
 
 export default function SearchMapScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const { t } = useTranslation();
+  const isRTL = useIsRTL();
 
   return (
     <View style={styles.container}>
       <MapBackground style={styles.map}>
+        <LanguageToggle style={[styles.languageToggle, edgeStyle(isRTL, 'end', 16)]} />
+
         <View style={styles.userLocation}>
           <View style={styles.userHalo} />
           <View style={styles.userDot} />
@@ -49,7 +56,7 @@ export default function SearchMapScreen() {
           </TouchableOpacity>
         ))}
 
-        <View style={styles.zoomControls}>
+        <View style={[styles.zoomControls, edgeStyle(isRTL, 'end', 16)]}>
           <TouchableOpacity style={styles.zoomButton}>
             <Ionicons name="add" size={20} color={colors.textPrimary} />
           </TouchableOpacity>
@@ -62,7 +69,7 @@ export default function SearchMapScreen() {
 
       <View style={styles.searchBar}>
         <Ionicons name="search" size={18} color={colors.textSecondary} />
-        <TextInput style={styles.searchInput} placeholder="Search for a dog walker nearby" />
+        <TextInput style={styles.searchInput} placeholder={t('search.placeholder')} />
       </View>
 
       <TouchableOpacity style={styles.sheet} onPress={() => navigation.navigate('WalkerProfile')}>
@@ -93,6 +100,10 @@ const styles = StyleSheet.create({
   },
   map: {
     height: '56%',
+  },
+  languageToggle: {
+    position: 'absolute',
+    top: 56,
   },
   userLocation: {
     position: 'absolute',
@@ -150,7 +161,6 @@ const styles = StyleSheet.create({
   zoomControls: {
     position: 'absolute',
     bottom: 16,
-    right: 16,
     backgroundColor: colors.white,
     borderRadius: 10,
     shadowColor: '#000',
@@ -171,9 +181,9 @@ const styles = StyleSheet.create({
   },
   searchBar: {
     position: 'absolute',
-    top: 56,
-    left: 16,
-    right: 16,
+    top: 104,
+    start: 16,
+    end: 16,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
@@ -212,7 +222,7 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    marginRight: 14,
+    marginEnd: 14,
   },
   sheetInfo: {
     flex: 1,

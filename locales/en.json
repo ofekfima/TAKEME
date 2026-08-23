@@ -1,0 +1,68 @@
+{
+  "logo": {
+    "slogan": "find a dog walker nearby"
+  },
+  "nav": {
+    "tabSignUp": "Sign Up",
+    "tabSearch": "Search",
+    "tabProfile": "Profile"
+  },
+  "auth": {
+    "welcomeTitle": "welcome! let's get you walking",
+    "welcomeSubtitle": "create an account to find a dog walker or become one",
+    "roleOwner": "i have a dog",
+    "roleWalker": "i'm a walker",
+    "emailLabel": "Email",
+    "emailPlaceholder": "jane@example.com",
+    "passwordLabel": "Password",
+    "createAccount": "create account",
+    "hasAccount": "already have an account? ",
+    "logIn": "log in"
+  },
+  "search": {
+    "placeholder": "Search for a dog walker nearby"
+  },
+  "profile": {
+    "verified": "verified",
+    "statsWalksCompleted": "walks completed",
+    "statsPricePerWalk": "price per walk",
+    "reviewsTitle": "Reviews",
+    "bookButton": "book a walk"
+  },
+  "booking": {
+    "headerTitle": "Book a walk",
+    "whichDog": "Which dog?",
+    "pickDate": "Pick a date",
+    "pickTime": "Pick a time",
+    "duration": "Duration",
+    "durationLabel": "{{minutes}} min",
+    "walkPrice": "Walk price",
+    "serviceFee": "Service fee",
+    "total": "Total",
+    "confirmButton": "confirm booking",
+    "days": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+  },
+  "chat": {
+    "statusWalking": "walking {{dog}} now",
+    "messagePlaceholder": "Message"
+  },
+  "tracking": {
+    "liveBadge": "LIVE · {{minutes}} min",
+    "walkingAction": "is walking {{dog}}",
+    "distanceCovered": "{{distance}} covered so far",
+    "statElapsed": "elapsed",
+    "statRemaining": "remaining",
+    "statDistance": "distance"
+  },
+  "user": {
+    "memberSince": "Member since {{date}}",
+    "myDog": "My dog",
+    "dogAge": "{{age}} years old",
+    "menuBookings": "My bookings",
+    "menuPayments": "Payment methods",
+    "menuReviews": "Reviews I wrote",
+    "menuNotifications": "Notifications",
+    "menuSettings": "Settings",
+    "logOut": "log out"
+  }
+}

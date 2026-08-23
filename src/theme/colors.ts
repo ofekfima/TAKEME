@@ -5,6 +5,7 @@ export const colors = {
   star: '#FBBF24',
   surface: '#EEF3F8',
   surfaceAlt: '#F5F8FB',
+  pageBackground: '#F4F5F7',
   border: '#E0E0E0',
   divider: '#EFEFEF',
   textPrimary: '#3a3a3a',
